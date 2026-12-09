@@ -84,13 +84,13 @@ img{max-width:100%;display:block}
 .intro h2{margin:0 0 14px;font-size:clamp(30px,3.6vw,48px)}
 .intro p{margin:0 0 28px;font-size:clamp(18px,1.7vw,21px);color:var(--soft);max-width:40ch}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
-.arch{position:relative;justify-self:end;width:min(100%,200px);aspect-ratio:1;margin-right:12px}
+.arch{position:relative;justify-self:end;width:min(100%,280px);aspect-ratio:1;margin-right:14px}
 .arch .back,.arch .frame{position:absolute;inset:0;border-radius:50%}
 .arch .back{background:var(--blk)}
 .arch .frame{overflow:hidden;background:var(--deep)}
 @keyframes blob{0%,100%{border-radius:42% 58% 63% 37% / 41% 44% 56% 59%}33%{border-radius:61% 39% 45% 55% / 55% 38% 62% 45%}66%{border-radius:38% 62% 52% 48% / 38% 60% 40% 62%}}
 .arch img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
-@media (max-width:760px){.under{grid-template-columns:minmax(0,1fr)}.arch{justify-self:start;width:160px;order:-1}}
+@media (max-width:760px){.under{grid-template-columns:minmax(0,1fr)}.arch{justify-self:start;width:200px;order:-1}}
 </style>
 <section class="hero" aria-label="Introduction" data-a-aria-label="hero">
 <h1 class="name disp" id="name" aria-label="João Paulo Alonso"><span class="row" aria-hidden="true">JOÃO PAULO</span><span class="row" aria-hidden="true">ALONSO</span></h1>
@@ -102,7 +102,7 @@ img{max-width:100%;display:block}
 </div>
 <div class="arch" id="arch">
 <div class="back" id="aback"></div>
-<div class="frame" id="aframe"><img id="aimg" src="img/joao2.webp" alt="Photo of João Paulo Alonso smiling, wearing a black t-shirt and a badge at a data event" data-a-alt="h_alt" width="440" height="440"></div>
+<div class="frame" id="aframe"><img id="aimg" src="img/joao2.webp" alt="Photo of João Paulo Alonso smiling, wearing a black t-shirt and a badge at a data event" data-a-alt="h_alt" width="600" height="600"></div>
 </div>
 </div>
 </section>
@@ -118,6 +118,10 @@ img{max-width:100%;display:block}
 .chip svg{width:26px;height:26px;fill:var(--ink);transition:fill .25s}
 .chip:hover{background:var(--ink);color:var(--blk);transform:translateY(-3px)}
 .chip:hover svg{fill:var(--c)}
+.chip svg.exs{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:stroke .25s}
+.chip:hover svg.exs{fill:none;stroke:var(--c)}
+.chip:hover svg.exs{filter:drop-shadow(0 0 .5px rgba(0,0,0,.6))}
+.used svg.exs{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .chip i{width:26px;height:26px;border-radius:7px;background:var(--ink);color:var(--blk);display:grid;place-items:center;font:800 11px Anybody,sans-serif;font-style:normal}
 </style>
 <section class="stack" id="stack" aria-labelledby="sh">
@@ -178,7 +182,9 @@ img{max-width:100%;display:block}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--blk);border-color:var(--ink)}
 .shot{position:relative;margin:10px 14px 14px;border-radius:10px;overflow:hidden}
 .shot img{width:100%;height:auto;transition:opacity .4s}
-.note{font-size:13px;color:var(--soft);margin:10px 0 0}
+.demo>.note{display:flex;align-items:flex-start;gap:10px;margin:18px 0 0;padding:12px 16px;border-radius:12px;background:rgba(255,255,255,.07);font-size:14px;line-height:1.45;color:var(--soft)}
+.demo>.note::before{content:"i";flex:none;width:20px;height:20px;border-radius:50%;background:var(--ink);color:var(--blk);display:grid;place-items:center;font:700 12px "Instrument Sans",sans-serif;margin-top:1px}
+.calc .note{font-size:13px;color:var(--soft);margin:2px 0 0}
 .app{display:grid;grid-template-columns:200px minmax(0,1fr) 250px;min-height:430px}
 .side{padding:14px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:6px;font-size:14px}
 .side button{min-height:40px;border-radius:10px;border:1.5px solid var(--ink);background:none;color:var(--ink);font:600 14px "Instrument Sans",sans-serif;margin-bottom:8px}
@@ -220,10 +226,11 @@ img{max-width:100%;display:block}
 .calc .row2{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px}
 .calc input[type=range]{width:100%;accent-color:#fff;height:28px}
 .calc output{font:600 15px "JetBrains Mono",monospace;color:var(--ink);white-space:nowrap}
-.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:10px}
 .res div{padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.08)}
 .res small{display:block;font-size:13px;color:var(--soft)}
-.res strong{font-family:Anybody,sans-serif;font-variation-settings:"wdth" 110,"wght" 800;font-size:clamp(22px,2.6vw,30px);white-space:nowrap}
+.res div{min-width:0;overflow:hidden}
+.res strong{display:block;font-family:Anybody,sans-serif;font-variation-settings:"wdth" 90,"wght" 800;font-size:clamp(20px,2.1vw,26px);line-height:1.15;white-space:nowrap;font-variant-numeric:tabular-nums}
 .insight{padding:12px 14px;border-radius:12px;background:var(--blk);font-size:15px}
 </style>
 
@@ -367,9 +374,20 @@ const extra = { azure: 'Azure', powerbi: 'Power BI', delta: 'Delta Lake', presid
 const row1 = ['python', 'apachespark', 'databricks', 'delta', 'unity', 'pandas', 'scikitlearn', 'postgresql', 'mysql', 'supabase', 'powerbi', 'apacheairflow', 'n8n', 'azure', 'awslambda'];
 const row2 = ['claude', 'googlegemini', 'llamacpp', 'litellm', 'docling', 'presidio', 'fastapi', 'flask', 'nextdotjs', 'react', 'typescript', 'tailwindcss', 'streamlit', 'docker', 'nginx', 'caddy', 'linux', 'tailscale', 'espressif', 'git', 'github'];
 const dark = ['000000', '191919', '181717', '242424', '1C3C3C'];
+const EXI = {
+  azure: ['M4 19 10.5 4h3L20 19h-4.2l-1.3-3.4H9.4L8 19zM10.4 13h3.2L12 8.6z', '0078D4', 1],
+  powerbi: ['M5 20V12M10 20V8M15 20V4M20 20V10', 'F2C811'],
+  delta: ['M12 3 21 20H3zM12 9l-4.6 8.4h9.2z', '00ADD4', 1],
+  unity: ['M12 3 20 7.5 12 12 4 7.5zM4 12l8 4.5 8-4.5M4 16.5 12 21l8-4.5', 'FF3621'],
+  presidio: ['M12 3 19.5 6v5.5c0 4.6-3.2 8-7.5 9.5-4.3-1.5-7.5-4.9-7.5-9.5V6zM9 12l2 2 4-4', '6E8BFF'],
+  llamacpp: ['M8 8h8v8H8zM10 3v3M14 3v3M10 18v3M14 18v3M3 10h3M3 14h3M18 10h3M18 14h3', 'FFFFFF'],
+  litellm: ['M4 12h5M15 6h5M15 18h5M9 12c3 0 3-6 6-6M9 12c3 0 3 6 6 6', 'A78BFA'],
+  docling: ['M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6', 'FFB86B']
+};
+const exsvg = (k, fillMode) => { const e = EXI[k]; if (!e) return ''; return e[2] ? `<svg viewBox="0 0 24 24" aria-hidden="true" class="exf"><path d="${e[0]}"/></svg>` : `<svg viewBox="0 0 24 24" aria-hidden="true" class="exs"><path d="${e[0]}"/></svg>`; };
 const chip = (k) => IC[k]
   ? `<span class="chip" style="--c:#${dark.includes(IC[k].c) ? '343EFF' : IC[k].c}">${svg(k)}${esc(IC[k].t)}</span>`
-  : `<span class="chip"><i>${esc(extra[k].slice(0, 2))}</i>${esc(extra[k])}</span>`;
+  : `<span class="chip" style="--c:#${EXI[k] ? EXI[k][1] : '343EFF'}">${exsvg(k)}${esc(extra[k])}</span>`;
 const fill = (id, arr) => { const h = arr.filter((k) => IC[k] || extra[k]).map(chip).join(''); document.getElementById(id).innerHTML = h + h.replace(/class="chip"/g, 'class="chip" aria-hidden="true"'); };
 fill('mq1', row1); fill('mq2', row2);
 
@@ -381,7 +399,7 @@ const L = (o) => (o && typeof o === 'object' && !Array.isArray(o)) ? o[LANG] : o
 const tt = (en, pt) => LANG === 'en' ? en : pt;
 
 /* projects */
-const tag = (k) => `<span>${svg(k)}${esc(IC[k] ? IC[k].t : extra[k] || k)}</span>`;
+const tag = (k) => `<span>${IC[k] ? svg(k) : exsvg(k)}${esc(IC[k] ? IC[k].t : extra[k] || k)}</span>`;
 const P = {
   prof: { who: { en: '', pt: '' }, items: [
     { ctx: { en: 'In production', pt: 'Em produção' }, t: { en: 'Enterprise LLM platform', pt: 'Plataforma corporativa de LLMs' }, wide: true,
@@ -572,7 +590,7 @@ const wire = () => {
   const cv = document.getElementById('cv');
   if (cv) {
     const loc = tt('en-US', 'pt-BR');
-    const brl = (x, d = 0) => x.toLocaleString(loc, { style: 'currency', currency: 'BRL', maximumFractionDigits: d, minimumFractionDigits: d });
+    const brl = (x, d = 0) => x >= 100000 ? x.toLocaleString(loc, { style: 'currency', currency: 'BRL', notation: 'compact', maximumFractionDigits: 1 }) : x.toLocaleString(loc, { style: 'currency', currency: 'BRL', maximumFractionDigits: d, minimumFractionDigits: d });
     const calc = () => {
       const v = +cv.value, k = +document.getElementById('ck').value, c = +document.getElementById('cc').value, p = +document.getElementById('cp').value;
       document.getElementById('ov').textContent = v; document.getElementById('ok').textContent = k.toLocaleString(loc) + ' km';
